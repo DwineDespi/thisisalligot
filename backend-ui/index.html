@@ -176,8 +176,7 @@
             const container = document.getElementById('messageContainer');
             const messageDiv = document.createElement('div');
             messageDiv.className = type;
-            
-            // Only create and append the message for 'error' types
+        
             if (type === 'error') {
                 messageDiv.innerHTML = `<strong>Error:</strong> ${message}`;
                 container.innerHTML = '';
@@ -220,7 +219,6 @@
                 });
 
                 if (response.ok) {
-                    // Do nothing on success to avoid showing any message
                 } else {
                     const data = await response.json();
                     showMessage(`Error ${response.status}: ${data.message || response.statusText}`, 'error');
@@ -232,11 +230,11 @@
             }
         }
 
-        // Initialize the page
         document.addEventListener('DOMContentLoaded', function() {
             console.log('Backend API UI loaded successfully');
             console.log('API Base URL:', API_BASE_URL);
         });
     </script>
 </body>
+
 </html>
